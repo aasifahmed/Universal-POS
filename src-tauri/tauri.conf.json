@@ -1,0 +1,17 @@
+{
+  "productName": "Universal POS",
+  "version": "1.2.0",
+  "identifier": "com.universalpos.app",
+  "build": { "frontendDist": "../src" },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [{ "title": "Universal POS", "width": 1280, "height": 800, "minWidth": 1000, "minHeight": 640 }],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "windows": { "webviewInstallMode": { "type": "offlineInstaller" } }
+  }
+}

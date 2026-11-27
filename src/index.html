@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal POS</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="modal"></div>
+<div id="receipt"></div>
+<script>
+function showFatal(m){var d=document.getElementById('fatal');if(!d){d=document.createElement('pre');d.id='fatal';d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99;margin:0;padding:14px;background:#fee2e2;color:#991b1b;font:13px monospace;white-space:pre-wrap;user-select:text';document.body.appendChild(d)}d.textContent+=m+'\n'}
+window.addEventListener('error',function(e){showFatal('Error: '+e.message)});
+window.addEventListener('unhandledrejection',function(e){showFatal('Error: '+(e.reason&&e.reason.message||e.reason))});
+if(!window.__TAURI__)showFatal('This page must run inside the Universal POS desktop app (installed .exe, or "npm run dev"). Opening index.html in a normal browser will not work.');
+</script>
+<script src="app.js"></script>
+<script src="extra.js"></script>
+</body></html>

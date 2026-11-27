@@ -1,0 +1,21 @@
+[package]
+name = "universal-pos"
+version = "1.2.0"
+edition = "2021"
+
+[lib]
+name = "universal_pos_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
